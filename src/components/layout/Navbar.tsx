@@ -14,36 +14,39 @@ export default function Navbar() {
 
   // Nav Bar Between Portfolio And Reflection With Liquid Glass (Apple Design) Styling
   return (
-    <nav className="sticky top-0 z-50 bg-slate-900/70 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_85%,transparent)]">
-      <div className="flex justify-center gap-2 py-4">
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end
-            className="relative px-5 py-2 text-sm font-medium tracking-wide active:scale-95 transition-transform duration-100"
-          >
-            {({ isActive }) => (
-              <>
-                <span className={isActive ? "text-white" : "text-slate-400 hover:text-white transition-colors"}>
-                  {link.label}
-                </span>
-                { isActive && (
-                  <motion.div 
-                    layoutId="active-tab-underline"
-                    className="absolute left-0 right-0 -bottom-1 h-0.5 bg-white rounded-full"
-                    transition={ reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.4 }}
-                  />
-                )}
-              </>
-            )}
-          </NavLink>
-        ))}
+    <nav className="sticky top-0 z-50">
+      <div className="bg-slate-900/70 backdrop-blur-xl backdrop-saturate-150">
+        <div className="flex justify-center gap-2 py-4">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end
+              className="relative px-5 py-2 text-sm font-medium tracking-wide active:scale-95 transition-transform duration-100"
+            >
+              {({ isActive }) => (
+                <>
+                  <span className={isActive ? "text-white" : "text-slate-400 hover:text-white transition-colors"}>
+                    {link.label}
+                  </span>
+                  { isActive && (
+                    <motion.div 
+                      layoutId="active-tab-underline"
+                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-white rounded-full"
+                      transition={ reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.4 }}
+                    />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </div>
+        <motion.div 
+          style={{ scaleX: scrollYProgress }}
+          className="h-[2px] bg-gradient-to-r from-slate-500 origin-left"
+        />
       </div>
-      <motion.div
-        style={{ scaleX: scrollYProgress }}
-        className="h-[2px] bg-gradient-to-r from-slate-500 to-white origin-left"
-      />
+      <div className="h-6 bg-gradient-to-b from-slate-900/70 to-transparent backdrop-blur-[2px] pointer-events-none" />
     </nav>
   );
 }
