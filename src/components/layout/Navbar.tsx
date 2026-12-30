@@ -26,7 +26,14 @@ export default function Navbar() {
             >
               {({ isActive }) => (
                 <>
-                  <span className={isActive ? "text-white" : "text-slate-400 hover:text-white transition-colors"}>
+                  <span 
+                    className={
+                      isActive 
+                        ? "text-white font-semibold" 
+                        : "text-slate-300 font-medium hover:text-white transition-colors"
+                    }
+                    style={{ letterSpacing: "0.01em" }}
+                  >
                     {link.label}
                   </span>
                   { isActive && (
