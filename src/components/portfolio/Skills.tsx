@@ -57,7 +57,7 @@ export default function Skills() {
                                 style={{
                                     backgroundColor: withAlpha(color, 0.12),
                                     borderColor: withAlpha(color, 0.4),
-                                    color: color,
+                                    color: `color-mix(in srgb, ${color} 60%, white)`,
                                 }}
                                 className="px-3 py-1.5 text-sm rounded-full border"
                             >

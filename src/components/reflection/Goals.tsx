@@ -38,7 +38,7 @@ export default function Goals() {
                                         <Circle size={20} className="text-slate-500 shrink-0 mt-0.5" />
                                     )}
                                     <div className="flex-1">
-                                        <span className="eyebrow text-slate-500 mb-1">
+                                        <span className="eyebrow inline-block text-xs uppercase text-slate-400 mb-1">
                                             {shortTag(goal.title)}
                                         </span>
                                         <h3 className="text-white text-base font-semibold leading-snug">

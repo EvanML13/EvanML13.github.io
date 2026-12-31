@@ -48,7 +48,7 @@ export default function JobDescription() {
                     <div className="space-y-6">
                         {jobDescription.blocks.map((block, i) =>
                             block.type === "text" ? (
-                                <p key={i} className="text-slate-text-slate-300 leading-relaxed whitespace-pre-line">
+                                <p key={i} className="text-slate-300 leading-relaxed whitespace-pre-line">
                                     {block.text}
                                 </p>
                             ) : (
@@ -67,7 +67,7 @@ export default function JobDescription() {
                                             setSelectedImage({ src: block.src!, alt: block.alt, caption: block.caption })
                                         }
                                         whileHover={{ scale: 1.01 }}
-                                        whileTap={{ scale: 1.5 }}
+                                        whileTap={{ scale: 0.98 }}
                                         transition={{ type: "spring", bounce: 0, duration: 0.2 }}
                                         className="rounded-2xl border border-white/10 w-full cursor-zoom-in"
                                     />
